@@ -29,7 +29,6 @@ let selectedId = null;     // who files go to
 let presence = {};         // device id -> "ready" | "busy" | "blocked" (missing = offline)
 let presenceLoaded = false;
 let ownNow = "ready";
-let lastSession = "";
 let beatTimer = null;
 let refreshApp = async () => {};
 let refreshing = false;
@@ -205,12 +204,6 @@ function paint() {
   // the text box keeps a live link to the chosen device for as long as that device is online
   if (session) session.syncText(peer ? peer.id : null, peerState !== "offline");
 
-  // a short message only when the picture changes, never on every beat
-  const key = `${peer ? peer.id : ""}:${summary.state}:${ownNow}`;
-  if (key === lastSession) return;
-  lastSession = key;
-  if (!presenceLoaded || !peer || ownNow === "busy") return;
-  setStatus(summary.state === "ready" ? `Connected to ${peer.name}` : summary.text);
 }
 
 async function beatOnce() {
@@ -263,7 +256,6 @@ function stopPresence() {
   beatTimer = null;
   presence = {};
   presenceLoaded = false;
-  lastSession = "";
 }
 
 async function removePeer(device) {
