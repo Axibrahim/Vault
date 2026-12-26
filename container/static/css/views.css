@@ -308,3 +308,8 @@ body[data-panel] #peers-box, body[data-panel] #clip-box, body[data-panel] #insta
 .linkfield { flex: 1; min-width: 0; min-height: 46px; font: 0.78rem var(--mono); color: var(--muted); text-overflow: ellipsis; }
 
 .far { color: #ffb0a8; }
+
+
+/* Settings and About stay clear of the finished-transfer card and the Text button */
+body[data-panel] #transfer[data-state="received"],
+body[data-panel] #clip-fab { display: none; }

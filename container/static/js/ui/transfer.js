@@ -5,6 +5,9 @@ import { celebrate } from "../scene/scene.js";
 //   showTransfer("loading", "Preparing the connection", "", 0.4)
 //   showTransfer("received", "Received 12 files", "Saved to Vault Inbox")
 //   showTransfer("interrupted", "Transfer interrupted", "The phone went offline")
+const DISMISS_AFTER_MS = 6_000;
+let dismissTimer = null;
+
 export function showTransfer(state, title, detail = "", progress = null, resumable = true) {
   // Celebrate once, when a transfer first flips to "received" (not on every repeat of the same message).
   const fresh = state === "received" && ($("transfer").hidden || $("transfer").dataset.state !== "received");
@@ -17,10 +20,17 @@ export function showTransfer(state, title, detail = "", progress = null, resumab
   $("transfer-cancel").hidden = !(state === "loading" || (state === "interrupted" && resumable));
   $("transfer").hidden = false;
   if (fresh) celebrate();
+
+  // A finished message leaves by itself. Progress and a resumable interruption stay.
+  clearTimeout(dismissTimer);
+  if (state === "received" || (state === "interrupted" && !resumable)) {
+    dismissTimer = setTimeout(hideTransfer, DISMISS_AFTER_MS);
+  }
 }
 
 
 export function hideTransfer() {
+  clearTimeout(dismissTimer);
   $("transfer").hidden = true;
 }
 
