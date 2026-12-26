@@ -29,7 +29,8 @@
   .mobile-brand .wordmark { font-size: 2.1rem; margin-top: 8px; }
   .mobile-brand .tagline { margin-top: 18px; font-size: 1.15rem; }
 
-  .panel { width: 100%; padding: 16px 16px 20px; border-radius: 28px; }
+  /* No blur on the phone card: a blurred parent would make the text sheet (position: fixed inside it) stick to the card instead of the screen. */
+  .panel { width: 100%; padding: 16px 16px 20px; border-radius: 28px; backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(180deg, rgba(20, 31, 19, 0.9), rgba(9, 14, 10, 0.94)); }
   .card-head { margin-bottom: 14px; }
   .gear { width: 54px; height: 54px; }
 
