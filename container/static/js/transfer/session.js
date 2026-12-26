@@ -2,7 +2,7 @@
 // moving the files and surviving a dropped connection. The browser pieces (RTCPeerConnection,
 // the server calls and the screen) are passed in, which is also how the tests run it.
 import {
-  BLOCK_SIZE, CONTROL_LABEL, FILE_PREFIX, LANES, blockCount, parseControl, resumeBlock,
+  BLOCK_SIZE, CHUNK_SIZE, CONTROL_LABEL, FILE_PREFIX, LANES, MAX_CHUNK_SIZE, blockCount, parseControl, resumeBlock,
 } from "./protocol.js";
 import { cleanMime, formatBytes, safeFileName } from "./safety.js";
 import { scanFile } from "./blocks.js";
@@ -338,6 +338,7 @@ export class TransferSession {
     }
     await sendFile(channel, f.file, {
       startBlock: f.startBlock,
+      chunkSize: Math.min(MAX_CHUNK_SIZE, (link.pc.sctp && link.pc.sctp.maxMessageSize) || CHUNK_SIZE),
       hashes: f.hashes,
       signal: link.abort.signal,
       onBytes: (n) => { this._touch(link); this._tick(n); },

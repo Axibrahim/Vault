@@ -30,15 +30,26 @@ export async function treeDigest(blockHashes) {
   return sha256Hex(joined);
 }
 
-// Reads a whole file once, block by block. Returns every block hash and the digest of the file.
+const PARALLEL = 4;      // blocks read and hashed at the same time (32 MB in memory)
+
+// Reads blocks 0..count-1 a few at a time and hands them over in order.
+async function eachBlock(file, count, use) {
+  for (let first = 0; first < count; first += PARALLEL) {
+    const batch = Array.from({ length: Math.min(PARALLEL, count - first) }, (_, n) => readBlock(file, first + n));
+    for (const block of await Promise.all(batch)) use(block);
+  }
+}
+
+// Reads a whole file once. Returns every block hash and the digest of the file.
 export async function scanFile(file, { signal, onBytes = () => {} } = {}) {
   const hashes = [];
-  for (let i = 0; i < blockCount(file.size); i += 1) {
-    if (signal && signal.aborted) throw new Error("Cancelled");
-    const block = await readBlock(file, i);
+  const stop = () => { if (signal && signal.aborted) throw new Error("Cancelled"); };
+  stop();
+  await eachBlock(file, blockCount(file.size), (block) => {
+    stop();
     hashes.push(block.hash);
     onBytes(block.bytes.length);
-  }
+  });
   return { hashes, digest: await treeDigest(hashes) };
 }
 
@@ -47,10 +58,8 @@ export async function scanFile(file, { signal, onBytes = () => {} } = {}) {
 export async function verifyStoredFile(file, size, expectedHashes, { onBlock = () => {} } = {}) {
   if (file.size !== size) throw integrityError("The saved file has the wrong size");
   if (expectedHashes.length !== blockCount(size)) throw integrityError("The saved file is incomplete");
-  for (let i = 0; i < expectedHashes.length; i += 1) {
-    const block = await readBlock(file, i);
-    if (block.hash !== expectedHashes[i]) throw integrityError("The saved file does not match what was sent");
-    onBlock(i);
-  }
+  await eachBlock(file, expectedHashes.length, (block) => {
+    if (block.hash !== expectedHashes[block.index]) throw integrityError("The saved file does not match what was sent");
+    onBlock(block.index);
+  });
 }
-export { blockCount };
