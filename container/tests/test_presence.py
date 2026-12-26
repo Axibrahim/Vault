@@ -3,7 +3,7 @@ import uuid
 
 import pytest
 
-from core.signaling import PresenceBoard
+from core.signaling import PresenceBoard, board
 from tests.helpers import Device
 
 
@@ -105,3 +105,17 @@ def test_removing_a_device_clears_its_presence(api, desktop, seed):
     assert beat(api, phone).status_code == 200
     assert api.post(f"/api/devices/{phone.device_id}/revoke").status_code == 200
     assert beat(api, phone).status_code == 404
+
+
+# ---------- POST /api/devices/presence/leave ----------
+
+def test_leaving_shows_the_device_offline_at_once(api, desktop):
+    beat(api, desktop)
+    response = api.post("/api/devices/presence/leave", json={"deviceId": desktop.device_id})
+    assert response.status_code == 200
+    assert board.snapshot("user-1") == {}
+
+
+def test_leaving_needs_a_device_id(api, login):
+    login()
+    assert api.post("/api/devices/presence/leave", json={}).status_code == 400

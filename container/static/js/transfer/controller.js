@@ -324,6 +324,19 @@ export function deactivateTransfers() {
   $("peers-box").hidden = true;
 }
 
+// The tab is closing: tell the server now. keepalive lets the request finish after the page is gone.
+function sayGoodbye() {
+  if (!running) return;
+  clearInterval(beatTimer);
+  fetch("/api/devices/presence/leave", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Vault-Request": "1" },
+    body: JSON.stringify({ deviceId: running.deviceId }),
+    credentials: "same-origin",
+    keepalive: true,
+  }).catch(() => {});
+}
+
 // Called by the desktop and phone screens each time they are shown.
 export function activateTransfers({ role, uid, identity, devices }) {
   const active = devices.filter((d) => d.status === "active");
@@ -632,6 +645,10 @@ export function initTransfers(refresh) {
     beat();
     if (session) session.networkBack();     // back on screen: retry an interrupted send now
   });
+
+  window.addEventListener("pagehide", sayGoodbye);
+  // the page came back from the browser's back/forward cache: start beating again
+  window.addEventListener("pageshow", (event) => { if (event.persisted && running) startPresence(); });
 
   // The browser says the internet is back: retry an interrupted send now instead of waiting for the timer.
   window.addEventListener("online", () => { if (session) session.networkBack(); });

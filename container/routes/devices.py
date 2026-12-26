@@ -195,6 +195,18 @@ def presence():
     return jsonify(presence=board.snapshot(g.uid))
 
 
+@bp.post("/presence/leave")
+@login_required
+def presence_leave():
+    """The page is closing: show this device as offline at once."""
+    data = request.get_json(silent=True) or {}
+    device_id = _uuid_or_none(data.get("deviceId"))
+    if not device_id:
+        return jsonify(error="Invalid request"), 400
+    board.forget(g.uid, device_id)
+    return jsonify(status="ok")
+
+
 @bp.post("/enroll-desktop")
 @limiter.limit("10 per hour")
 @fresh_login_required
