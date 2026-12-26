@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" width="220" height="150" role="img" aria-label="Vault">
+  <defs>
+    <filter id="g" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ff6b"/><stop offset="1" stop-color="#4fe02a"/></linearGradient>
+    <radialGradient id="h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7dff3a" stop-opacity=".55"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="110" cy="75" rx="100" ry="62" fill="url(#h)"/>
+  <g fill="none" stroke="#6bff2e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)" opacity=".75">
+    <path d="M20 75C45 38 78 24 110 24s65 14 90 51c-25 37-58 51-90 51S45 112 20 75z"/><circle cx="110" cy="75" r="26"/>
+  </g>
+  <g fill="none" stroke="url(#s)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 75C45 38 78 24 110 24s65 14 90 51c-25 37-58 51-90 51S45 112 20 75z"/>
+    <circle cx="110" cy="75" r="26"/>
+  </g>
+  <circle cx="110" cy="75" r="9" fill="url(#s)"/>
+</svg>

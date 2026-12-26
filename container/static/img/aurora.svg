@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="b1" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="b2" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+    <radialGradient id="l" cx="14%" cy="12%" r="55%"><stop offset="0" stop-color="#1c6b1a" stop-opacity=".75"/><stop offset="1" stop-color="#1c6b1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="r" cx="88%" cy="62%" r="48%"><stop offset="0" stop-color="#2fa31f" stop-opacity=".55"/><stop offset="1" stop-color="#2fa31f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="d" cx="50%" cy="46%" r="75%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+    <linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#3dd21c" stop-opacity="0"/><stop offset=".5" stop-color="#8dff3c"/><stop offset="1" stop-color="#3dd21c" stop-opacity="0"/></linearGradient>
+    <linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#1fa51a" stop-opacity="0"/><stop offset=".55" stop-color="#52e82a"/><stop offset="1" stop-color="#1fa51a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#030805"/>
+  <rect width="1600" height="900" fill="url(#l)"/>
+  <rect width="1600" height="900" fill="url(#r)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-80 640C180 560 330 760 620 690S980 470 1250 560 1560 700 1700 560" stroke="url(#w1)" stroke-width="70" filter="url(#b1)" opacity=".55"/>
+    <path d="M-80 640C180 560 330 760 620 690S980 470 1250 560 1560 700 1700 560" stroke="url(#w1)" stroke-width="3" filter="url(#b2)" opacity=".9"/>
+    <path d="M-80 700C200 640 360 820 650 750S1000 540 1260 620 1560 760 1700 640" stroke="url(#w2)" stroke-width="2.5" opacity=".6"/>
+    <path d="M-60 120C200 40 360 240 640 170S980 -30 1240 60 1560 150 1700 40" stroke="url(#w2)" stroke-width="46" filter="url(#b1)" opacity=".32"/>
+    <path d="M-60 120C200 40 360 240 640 170S980 -30 1240 60 1560 150 1700 40" stroke="url(#w1)" stroke-width="2.5" opacity=".55"/>
+    <path d="M-60 190C220 120 380 300 660 240S1000 50 1250 130 1560 220 1700 110" stroke="url(#w2)" stroke-width="2" opacity=".4"/>
+    <path d="M900 900C980 760 1180 700 1330 760S1560 880 1700 800" stroke="url(#w1)" stroke-width="2.5" opacity=".5"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#d)"/>
+</svg>
