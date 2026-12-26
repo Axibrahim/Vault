@@ -62,6 +62,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install the browser test helper
+        run: npm install --no-save --no-package-lock fake-indexeddb@6.2.2
+
       - name: Test the browser code (routing, transfers, signatures)
         run: node --test "tests/js/*.test.mjs"
 

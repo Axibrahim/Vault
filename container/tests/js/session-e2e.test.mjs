@@ -458,7 +458,7 @@ test("another device cannot take over somebody else's partial batch by repeating
   phone.ui.askAccept = async () => { asked += 1; return true; };
   await phone.session._onManifest(link, manifest);
   assert.equal(asked, 1, "it has to be accepted like any new transfer");
-  assert.deepEqual(aborted, ["aborted"], "the old partial data is thrown away, not given to the new sender");
+  assert.deepEqual(aborted, [], "the old blocks stay saved for their owner, never for the new sender");
   assert.equal(phone.session.partial.peerId, "peer-2");
   assert.equal([...phone.session.partial.files.values()][0].hashes.length, 0);
 });
@@ -497,6 +497,7 @@ test("an interrupted transfer is forgotten after half an hour, on both devices",
   try {
     const pair = makePair();
     const { desktop, phone, network } = pair;
+    desktop.session._scheduleResume = () => {};     // only the expiry is tested here
     network.tamper = (channel, data) => {
       const msg = parse(data);
       if (msg && msg.t === "ack" && msg.i === 0) setImmediate(() => network.drop());
@@ -511,7 +512,7 @@ test("an interrupted transfer is forgotten after half an hour, on both devices",
     mock.timers.tick(30 * 60 * 1000 + 1000);
     await settle();
     assert.equal(phone.session.partial, null);
-    assert.deepEqual(phone.sink.aborted, ["long.bin"]);
+    assert.deepEqual(phone.sink.aborted, [], "the saved blocks stay on disk so a later attempt can carry on");
     assert.equal(desktop.session.outgoing, null);
     assert.equal(desktop.session.busy, false);
     assert.ok(phone.ui.hidden >= 1 && desktop.ui.hidden >= 1);
