@@ -15,6 +15,7 @@ import { showOther } from "./views/other.js";
 import { closeSettings, initSettings, showSettingsButton } from "./views/settings.js";
 import { closeAbout, initAbout, showAboutButton } from "./views/about.js";
 import { initPwa } from "./ui/pwa.js";
+import { hideAccount, initShell, showAccount } from "./ui/shell.js";
 import { activateTransfers, deactivateTransfers, initTransfers } from "./transfer/controller.js";
 
 async function start() {
@@ -27,6 +28,7 @@ async function start() {
       closeAbout();
       showSettingsButton(false);
       showAboutButton(false);
+      hideAccount();
       deactivateTransfers();
       setStatus("Please sign in");
       showLoginOptions();
@@ -42,6 +44,7 @@ async function start() {
   $("settings-email").textContent = me.email;
   showSettingsButton(true);
   showAboutButton(true);
+  showAccount(me.email);
   setStatus("");
 
   try {
@@ -97,4 +100,5 @@ initPwa();
 initTransfers(start);
 initSettings(start);
 initAbout();
+initShell();
 start();

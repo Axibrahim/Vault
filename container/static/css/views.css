@@ -1,66 +1,65 @@
-/* ---------- screens: sign in, setup steps, receiving cards, device list ---------- */
+/* ---------- screens: sign in, setup, pairing, home (Send / Receive / Text), settings, about ---------- */
 
-.facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; font: 500 0.78rem var(--mono); color: var(--muted); }
+.facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; font: 500 0.8rem var(--mono); color: var(--muted); }
 
-.facts li { display: flex; align-items: center; gap: 10px; }
+.facts li { display: flex; align-items: center; gap: 12px; }
 
-.ico { flex: none; fill: none; stroke: var(--brass); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#login-btn { min-height: 62px; border-radius: 999px; font-size: 1.15rem; padding: 0 2rem; }
 
 .steps { list-style: none; padding: 0; margin: 0 0 8px; display: flex; gap: 8px; font: 500 0.72rem var(--mono); color: var(--muted); }
 
-.steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 
-.steps span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--muted); font-size: 0.65rem; }
+.steps span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); font-size: 0.65rem; }
 
-.steps li[data-done="true"] { color: var(--text); border-color: var(--brass-d); }
+.steps li[data-done="true"] { color: var(--text); border-color: var(--accent-d); }
 
-.steps li[data-done="true"] span { background: var(--brass); border-color: var(--brass); color: #1a1205; }
+.steps li[data-done="true"] span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
+/* info tiles (folder, access, phones; also the Security tab) */
 .meta { margin: 18px 0 22px; display: grid; gap: 12px; }
 
-.meta div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, 0.28); }
+.meta div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(0, 0, 0, 0.3); }
 
 .meta dt { font: 500 0.68rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
-.meta dd { margin: 4px 0 0; overflow-wrap: anywhere; }
-
-.soon { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 4px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
-
-.soon em { font: 600 0.68rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.meta dd { margin: 6px 0 0; overflow-wrap: anywhere; }
 
 .devices { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 
-.devices li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.devices li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
 
 .devices .danger { min-height: 40px; padding: 0.4rem 0.9rem; font-size: 0.8rem; }
 
 /* ---------- keep me signed in, pairing, transfer messages ---------- */
-
 .check { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; font: 500 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: none; color: var(--text); cursor: pointer; }
 
-.check input { width: 18px; height: 18px; min-height: 0; padding: 0; accent-color: var(--brass); }
+.check input { width: 18px; height: 18px; min-height: 0; padding: 0; accent-color: var(--accent); }
 
-.hint { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
+.hint { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
 
 .userbtns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
-.pairbox { margin: 18px 0; padding: 16px; border: 1px dashed var(--brass-d); border-radius: 12px; background: rgba(0, 0, 0, 0.28); }
+.pairbox { margin: 18px 0; padding: 18px; border: 1px dashed var(--accent-d); border-radius: 18px; background: rgba(0, 0, 0, 0.28); }
 
-.code { margin: 8px 0; font: 600 2rem var(--mono); letter-spacing: 0.3em; color: var(--brass); overflow-wrap: anywhere; }
+.code { margin: 8px 0; font: 600 2rem var(--mono); letter-spacing: 0.3em; color: var(--accent-text); overflow-wrap: anywhere; }
 
 .code.small { font-size: 1.1rem; letter-spacing: 0.18em; }
 
 .code-input { font: 600 1.2rem var(--mono); letter-spacing: 0.3em; text-transform: uppercase; }
 
-.transfer { display: grid; gap: 10px; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, 0.28); }
+/* ---------- progress while files move ---------- */
+.transfer { display: grid; gap: 12px; margin: 0 0 20px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 20px; background: rgba(0, 0, 0, 0.32); }
 
 .transfer-text { display: grid; gap: 2px; }
 
-.transfer-text span { font-size: 0.85rem; color: var(--muted); }
+.transfer-text strong { font-size: 1.1rem; }
 
-.bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.transfer-text span { font-size: 0.9rem; color: var(--muted); }
 
-.bar i { display: block; width: 0; height: 100%; background: var(--brass); transition: width 0.2s ease; }
+.bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+
+.bar i { display: block; width: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #5cf92c, var(--accent)); box-shadow: 0 0 16px var(--glow); transition: width 0.2s ease; }
 
 .transfer[data-state="received"] { border-color: var(--ok); }
 
@@ -68,75 +67,118 @@
 
 .transfer[data-state="interrupted"] { border-color: var(--bad); }
 
-.transfer[data-state="interrupted"] .bar i { background: var(--bad); }
+.transfer[data-state="interrupted"] .bar i { background: var(--bad); box-shadow: none; }
 
-/* ---------- sending files ---------- */
+/* ---------- Send: dropzone and the big button ---------- */
+.sendbox { display: grid; gap: 18px; margin: 0 0 22px; }
 
-.sendbox { margin: 18px 0; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; }
-
-.sendbox.over { border-color: var(--brass); background: rgba(0, 0, 0, 0.28); }
-
-.sendbox .row { margin-bottom: 6px; }
-
-
-/* ---------- status dots, device list, transfer history ---------- */
-.dot {
-  display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 8px;
-  border-radius: 50%; vertical-align: middle;
-  background: #e5584b; box-shadow: 0 0 0 3px rgba(229, 88, 75, 0.2);          /* red: offline */
+.dropzone {
+  display: grid; justify-items: center; align-content: center; gap: 6px; padding: 34px 24px 30px; text-align: center; cursor: pointer;
+  border: 2px dashed rgba(176, 248, 85, 0.5); border-radius: 26px; background: rgba(110, 255, 50, 0.025);
+  transition: background 0.2s, border-color 0.2s;
 }
-.dot[data-state="ready"] { background: #5be3a0; box-shadow: 0 0 0 3px rgba(91, 227, 160, 0.22); }   /* green */
-.dot[data-state="busy"],
-.dot[data-state="blocked"] { background: #f0b45b; box-shadow: 0 0 0 3px rgba(240, 180, 91, 0.22); } /* yellow */
+.dropzone:hover { background: rgba(110, 255, 50, 0.06); border-color: var(--accent); }
+.drop-ico { width: 74px; height: 74px; stroke: var(--accent); stroke-width: 1.6; filter: drop-shadow(0 0 14px rgba(120, 255, 60, 0.5)); margin-bottom: 10px; }
+.drop-title { margin: 0; font-size: 1.85rem; font-weight: 600; }
+.drop-sub { margin: 0; color: #aeb9ad; font-size: 1.2rem; }
 
-.peers, .history { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.drop-hint { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; color: var(--muted); font-size: 0.95rem; }
+.drop-hint i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+
+.sendbox .row { margin: 0; }
+.sendbox .hint { margin: 0; text-align: center; }
+
+/* ---------- Receive: this computer / this phone ---------- */
+#pane-receive h2, #pane-receive-phone h2 { margin: 0 0 4px; font-size: 2.1rem; font-weight: 700; }
+
+#pane-receive .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0; }
+#pane-receive .meta div { border-radius: 18px; background: rgba(255, 255, 255, 0.035); border-color: var(--line-strong); }
+#pane-receive .meta dd { font-weight: 500; font-size: 0.98rem; }
+
+#pane-receive .actions .btn, .pane .actions .btn { flex: 1 1 200px; }
+
+/* a quiet red link, not a button */
+#remove-btn:not([data-armed="true"]) { display: block; margin: 22px auto 0; min-height: 0; padding: 6px 10px; border: 0; background: none; color: #ff6b60; font-size: 0.9rem; font-weight: 500; }
+#remove-btn:not([data-armed="true"]):hover { background: none; text-decoration: underline; }
+
+.empty-note { margin-bottom: 8px; }
+.pane:has(#incoming:not([hidden])) .empty-note, .pane:has(#received-box:not([hidden])) .empty-note { display: none; }
+
+/* ---------- phones list and session line ---------- */
+#peers-box { margin: 0 0 20px; padding: 0; border: 0; background: none; }
+#peers-box .eyebrow { margin: 0 0 12px; font: 500 0.95rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+#peers-box .eyebrow .dot { margin-right: 10px; }
+#peers-box::before { content: "YOUR DEVICES"; display: block; margin-bottom: 10px; font: 500 0.66rem var(--mono); letter-spacing: 0.18em; color: var(--muted); }
+
+.peers, .history { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+#peers-box .peers { margin: 0; }
 .peer {
-  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
-  border: 1px solid var(--line); border-radius: 12px;
+  display: flex; align-items: center; gap: 14px; padding: 15px 18px;
+  border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(255, 255, 255, 0.035);
 }
 .peer[data-pick="true"] { cursor: pointer; }
-.peer[data-selected="true"][data-pick="true"] { border-color: rgba(91, 227, 160, 0.6); }
-.peer small { margin-left: auto; opacity: 0.7; }
+.peer[data-selected="true"][data-pick="true"] { border-color: rgba(92, 249, 44, 0.65); background: rgba(92, 249, 44, 0.06); }
+.peer small { margin-left: auto; opacity: 0.75; }
 .peer .btn { margin-left: 8px; }
 
 .history li {
-  display: flex; justify-content: space-between; gap: 12px; padding: 8px 0;
-  border-bottom: 1px solid var(--line); font-size: 0.85rem;
+  display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--line); font-size: 0.9rem;
 }
 .history small { opacity: 0.7; text-align: right; }
 
-/* ---------- Settings: takes the place of the main panel ---------- */
+/* ---------- ordering inside the card: what is on screen, top to bottom ---------- */
+body[data-view="desktop"] #app-view, body[data-view="desktop"] #desktop-view, body[data-view="desktop"] #pane-send,
+body[data-view="phone"] #app-view, body[data-view="phone"] #phone-view, body[data-view="phone"] #pane-send-phone { display: contents; }
 
-body[data-panel="settings"] #app-view > :not(#settings-view),
-body[data-panel="about"] #app-view > :not(#about-view),
-body[data-panel="settings"] #peers-box,
-body[data-panel="about"] #peers-box { display: none; }
-.history small { opacity: 0.7; text-align: right; }
+body[data-view="desktop"] #send-box, body[data-view="phone"] #phone-send { order: 1; }
+.panel > .transfer { order: 2; }
+body[data-view="desktop"] #pair-box { order: 3; }
+.panel > #peers-box { order: 4; }
+body[data-view="desktop"] #pane-send .actions { order: 5; margin-top: 0; }
+body[data-view="desktop"] #pane-receive, body[data-view="phone"] #pane-receive-phone { order: 1; }
+.panel > #clip-box { order: 6; }
+.panel > #install-box { order: 7; }
 
-/* shared text box */
+/* the card only shows the tab that is open */
+body[data-home="receive"] #peers-box, body[data-home="text"] #peers-box { display: none; }
+
+/* ---------- shared text box ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .clip-input {
-  width: 100%; min-height: 110px; margin: 8px 0 10px; padding: 12px; resize: vertical;
-  border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, 0.35);
+  width: 100%; min-height: 150px; margin: 8px 0 10px; padding: 14px; resize: vertical;
+  border: 1px solid var(--line-strong); border-radius: 16px; background: rgba(0, 0, 0, 0.35);
   color: var(--text); font: inherit; line-height: 1.5;
 }
-.clip-input:focus { outline: none; border-color: var(--brass); }
+.clip-input:focus { outline: none; border-color: var(--accent); }
 .clip-status { margin-left: 8px; text-transform: none; letter-spacing: 0; color: var(--muted); }
 .clip-status[data-state="live"] { color: var(--ok); }
-.clip-status[data-state="connecting"] { color: var(--brass); }
+.clip-status[data-state="connecting"] { color: var(--warn); }
+
+/* on a computer the text box is a tab of the card */
+@media (min-width: 861px) {
+  #clip-box { margin: 0; }
+  body:not([data-home="text"]) #clip-box { display: none; }
+}
 
 /* drop anywhere on the page */
 .drop-overlay {
-  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
-  background: rgba(7, 8, 10, 0.45); border: 3px dashed var(--brass); pointer-events: none;
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  background: rgba(3, 8, 5, 0.55); border: 3px dashed var(--accent); pointer-events: none;
   animation: drop-fade 0.18s ease-out;
 }
 @keyframes drop-fade { from { opacity: 0; } to { opacity: 1; } }
 .drop-overlay[data-ok="false"] { border-color: var(--bad); }
 .drop-overlay[hidden] { display: none; }
 .drop-text { font-size: 1.4rem; text-align: center; padding: 24px; max-width: 28ch; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
-/* the screen that arrives (Settings opening, or the main screen coming back) eases in once */
-#app-view > :not([hidden]) { animation: sheet-in 0.36s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* ---------- Settings and About take the place of the home card content ---------- */
+body[data-panel="settings"] #app-view > :not(#settings-view),
+body[data-panel="about"] #app-view > :not(#about-view),
+body[data-panel] #peers-box, body[data-panel] #clip-box, body[data-panel] #install-box { display: none; }
+
+/* the screen that arrives (Settings opening, or the home screen coming back) eases in once */
+#app-view > :not([hidden]), #login-view:not([hidden]) { animation: sheet-in 0.36s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 @keyframes sheet-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -153,15 +195,13 @@ body[data-panel="about"] #peers-box { display: none; }
 
 .acct small { color: var(--muted); font-size: 0.8rem; }
 
-.avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--brass); color: #1a1205; font: 700 1.1rem var(--sans); }
-
 .tabs { position: relative; display: flex; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
 
-.tab { flex: 1; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--muted); font: 600 0.9rem var(--sans); cursor: pointer; transition: color 0.2s; }
+.tab { flex: 1; min-height: 48px; padding: 0 8px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--muted); font: 600 0.95rem var(--sans); cursor: pointer; transition: color 0.2s; }
 
-.tab:hover, .tab[aria-selected="true"] { color: var(--text); }
+.tab:hover, .tab[aria-selected="true"] { color: var(--accent-text); }
 
-.tab:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 #history-summary { margin: 0 0 10px; }
 
@@ -170,13 +210,12 @@ body[data-panel="about"] #peers-box { display: none; }
 /* the panel keeps its height when you change tabs, so it does not jump */
 @media (min-width: 861px) { #settings-view [role="tabpanel"] { min-height: 340px; } }
 
-.tab-ink { position: absolute; left: 0; bottom: -1px; width: var(--ink-w, 0px); height: 2px; background: var(--brass); transform: translateX(var(--ink-x, 0px)); transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.3s ease; }
-
 .sdevices { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sdevice-state { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
 
-.sdevice { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, 0.22); animation: row-in 0.3s both; animation-delay: calc(var(--i, 0) * 50ms); }
+.sdevice { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(0, 0, 0, 0.25); animation: row-in 0.3s both; animation-delay: calc(var(--i, 0) * 50ms); }
 
-.sdevice[data-mine="true"] { border-color: var(--brass-d); }
+.sdevice[data-mine="true"] { border-color: var(--accent-d); }
 
 .sdevice-main { display: grid; gap: 2px; min-width: 0; }
 
@@ -184,11 +223,9 @@ body[data-panel="about"] #peers-box { display: none; }
 
 .sdevice small { color: var(--muted); font-size: 0.78rem; }
 
-.badge { padding: 1px 8px; border: 1px solid var(--brass-d); border-radius: 999px; color: var(--brass); font: 600 0.68rem var(--sans); }
+.badge { padding: 1px 9px; border: 1px solid var(--accent-d); border-radius: 999px; color: var(--accent-text); font: 600 0.68rem var(--sans); }
 
 .fp { margin-top: 4px; font: 500 0.72rem var(--mono); letter-spacing: 0.08em; color: var(--muted); overflow-wrap: anywhere; }
-
-.sdevice-state { display: flex; align-items: center; font-size: 0.78rem; color: var(--muted); }
 
 .sdevice-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 
@@ -205,66 +242,61 @@ body[data-panel="about"] #peers-box { display: none; }
   to { opacity: 1; transform: none; }
 }
 
-
-/* ---------- About: fixed text in the same shell as Settings ---------- */
-
-.avatar .ico { stroke: #1a1205; }
-
+/* ---------- About ---------- */
 .about-gap { margin-top: 22px; }
 
-.about-flow { display: grid; gap: 14px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0, 0, 0, 0.22); }
+.about-flow { display: grid; gap: 14px; padding: 20px 16px; border: 1px solid var(--line); border-radius: 18px; background: rgba(0, 0, 0, 0.25); }
 
-.about-flow p { margin: 0; text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.about-flow p { margin: 0; text-align: center; font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
 
 .about-nodes { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
 .about-node { display: grid; justify-items: center; gap: 8px; font: 500 0.66rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center; }
 
-.about-disc { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); }
+.about-disc { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); }
 
 .about-disc .ico { stroke: var(--text); }
 
-.about-node[data-key="true"] { color: var(--brass); }
+.about-node[data-key="true"] { color: var(--accent-text); }
 
-.about-node[data-key="true"] .about-disc { background: var(--brass); border-color: var(--brass); }
+.about-node[data-key="true"] .about-disc { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 26px var(--glow); }
 
-.about-node[data-key="true"] .ico { stroke: #1a1205; }
+.about-node[data-key="true"] .ico { stroke: var(--accent-ink); }
 
-.about-wire { position: relative; flex: 1; min-width: 12px; height: 2px; border-radius: 1px; background: var(--brass-d); overflow: hidden; }
+.about-wire { position: relative; flex: 1; min-width: 12px; height: 2px; border-radius: 1px; background: var(--accent-d); overflow: hidden; }
 
 /* a bead of light runs along the wire, so the route reads as moving */
 @media (prefers-reduced-motion: no-preference) {
-  .about-wire::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, var(--brass), transparent); animation: wire-run 1.8s linear infinite; }
+  .about-wire::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: wire-run 1.8s linear infinite; }
 }
 
 @keyframes wire-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 
 .about-steps { list-style: none; margin: 0; padding: 0; counter-reset: about-step; }
 
-.about-steps li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: about-step; }
+.about-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: about-step; }
 
 .about-steps li:last-child { border-bottom: 0; }
 
-.about-steps li::before { content: counter(about-step); display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--brass-d); border-radius: 50%; color: var(--brass); font: 500 0.68rem var(--mono); }
+.about-steps li::before { content: counter(about-step); display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--accent-d); border-radius: 50%; color: var(--accent-text); font: 500 0.68rem var(--mono); }
 
 .about-steps strong, .about-item strong, .about-note strong { display: block; font-weight: 600; }
 
-.about-steps span, .about-item p, .about-note p { display: block; margin: 3px 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+.about-steps span, .about-item p, .about-note p { display: block; margin: 3px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
 
-.about-note { display: grid; grid-template-columns: 18px 1fr; gap: 12px; margin-top: 16px; padding: 14px; border: 1px solid rgba(185, 134, 58, 0.5); border-radius: 12px; background: rgba(240, 180, 91, 0.07); }
+.about-note { display: grid; grid-template-columns: 18px 1fr; gap: 12px; margin-top: 16px; padding: 14px; border: 1px solid var(--accent-d); border-radius: 14px; background: rgba(120, 255, 60, 0.06); }
 
 .about-note .ico { margin-top: 2px; }
 
 .about-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
-.about-item { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, 0.22); animation: row-in 0.3s both; }
+.about-item { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0, 0, 0, 0.25); animation: row-in 0.3s both; }
 
-.about-item strong { font-size: 0.9rem; }
+.about-item strong { font-size: 0.92rem; }
 
-.about-bubble { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(185, 134, 58, 0.5); border-radius: 10px; background: rgba(240, 180, 91, 0.1); }
+.about-bubble { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--accent-d); border-radius: 11px; background: rgba(120, 255, 60, 0.08); }
 
 /* ---------- Pairing with a QR code or link ---------- */
-
 .qr { width: min(100%, 208px); margin: 14px auto 6px; padding: 10px; border-radius: 16px; background: #fff; line-height: 0; }
 
 .qr svg { display: block; width: 100%; height: auto; }
@@ -273,55 +305,6 @@ body[data-panel="about"] #peers-box { display: none; }
 
 .pairbox > div > .row { flex-wrap: nowrap; margin-top: 10px; }
 
-.linkfield { flex: 1; min-width: 0; min-height: 44px; font: 0.78rem var(--mono); color: var(--muted); text-overflow: ellipsis; }
+.linkfield { flex: 1; min-width: 0; min-height: 46px; font: 0.78rem var(--mono); color: var(--muted); text-overflow: ellipsis; }
 
 .far { color: #ffb0a8; }
-
-/* ---------- Home card (matches the Figma design) ----------
-   Only on the computer's home screen: the card becomes a column, so the phones list can sit between the
-   dropzone and the buttons. The wrappers are "display: contents", so every id and script keeps working. */
-body[data-view="desktop"] .panel { display: flex; flex-direction: column; }
-body[data-view="desktop"] #app-view,
-body[data-view="desktop"] #desktop-view { display: contents; }
-
-/* order: header, tiles, dropzone, progress / pairing, phones, buttons, remove link */
-body[data-view="desktop"] #send-box { order: 1; margin: 0 0 20px; }
-body[data-view="desktop"] #transfer { order: 2; margin: 0 0 20px; }
-body[data-view="desktop"] #pair-box { order: 2; margin: 0 0 20px; }
-body[data-view="desktop"] #peers-box { order: 3; margin: 0 0 20px; padding: 0; border: 0; background: none; }
-body[data-view="desktop"] #desktop-view .actions { order: 4; margin: 0; }
-body[data-view="desktop"] #remove-btn { order: 5; }
-body[data-view="desktop"] #install-box { order: 6; }
-
-/* header: status, big name, Settings and About on the same row */
-body[data-view="desktop"] .panel > .panel-actions { top: 30px; right: 32px; }
-#desktop-view .eyebrow, #desktop-view h2 { padding-right: 190px; }
-#desktop-view .eyebrow { margin-bottom: 8px; }
-#desktop-view h2 { margin: 0; font-size: 2.25rem; font-weight: 700; line-height: 1.15; }
-
-/* three info tiles in one row */
-#desktop-view .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
-#desktop-view .meta div { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
-#desktop-view .meta dt { font-size: 0.62rem; letter-spacing: 0.12em; }
-#desktop-view .meta dd { margin-top: 6px; font-weight: 500; font-size: 0.92rem; }
-
-/* dropzone: icon, one primary button, caption */
-.sendbox { display: grid; justify-items: center; gap: 14px; padding: 28px 24px; text-align: center; border: 1.5px dashed rgba(240, 180, 91, 0.35); border-radius: 20px; background: rgba(255, 255, 255, 0.02); }
-.sendbox .hint { margin: 0; max-width: 34ch; }
-.drop-ico { fill: none; stroke: var(--brass); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-/* phones list: small label, then clean rows */
-body[data-view="desktop"] #peers-box::before { content: "YOUR PHONES"; display: block; margin-bottom: 10px; font: 500 0.62rem var(--mono); letter-spacing: 0.18em; color: var(--muted); }
-body[data-view="desktop"] #peers-box .eyebrow { margin: 0 0 10px; font: 400 0.8rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
-body[data-view="desktop"] #peers-box .peers { margin: 0; }
-body[data-view="desktop"] #peers-box .peer { padding: 14px 16px; border-radius: 16px; border-color: rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); }
-
-/* buttons: two equal secondary buttons, then a quiet red link */
-#desktop-view .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-#desktop-view .actions .btn { width: 100%; }
-#remove-btn:not([data-armed="true"]) { align-self: center; min-height: 0; margin-top: 16px; padding: 6px 10px; border: 0; background: none; color: #e5584b; font-size: 0.82rem; font-weight: 500; }
-#remove-btn:not([data-armed="true"]):hover { background: none; text-decoration: underline; }
-@media (max-width: 520px) {
-  #desktop-view .meta { grid-template-columns: 1fr; }
-  #desktop-view .eyebrow, #desktop-view h2 { padding-right: 0; }
-}

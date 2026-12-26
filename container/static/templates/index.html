@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080A">
+  <meta name="theme-color" content="#040a06">
   <meta name="description" content="Vault: send photos and videos between your phone and your PC.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,338 +32,425 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
 </head>
 <body data-view="login">
-  <div class="geo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="aurora" aria-hidden="true"></div>
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
-  <header class="top">
-    <div class="brand"><img class="logo" src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" width="28" height="28">VAULT</div>
-    <div class="top-actions">
-      <div class="chip"><i aria-hidden="true"></i>Device key never leaves this browser</div>
-    </div>
-  </header>
-    <p id="status" class="toast" role="status" aria-live="polite">Loading...</p>
-    <main>
-    <section class="panel">
-      <div class="panel-actions">
-        <button id="settings-btn" type="button" class="settings-btn" aria-expanded="false" aria-controls="settings-view" hidden>
-          <svg class="dial" viewBox="0 0 24 24" aria-hidden="true">
-            <g class="dial-ring">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 6V4M16.24 7.76l1.42-1.42M18 12h2M16.24 16.24l1.42 1.42M12 18v2M7.76 16.24l-1.42 1.42M6 12H4M7.76 7.76 6.34 6.34"/>
-              <circle cx="12" cy="12" r="2.2"/>
-            </g>
-            <path class="dial-pin" d="M12 .6l1.7 2.9h-3.4z"/>
-          </svg>
-          <span>Settings</span>
-        </button>
-        <button id="about-btn" type="button" class="settings-btn about-btn" aria-expanded="false" aria-controls="about-view" aria-label="About Vault" title="About Vault" hidden>
-          <svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg>
-        </button>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <img class="eye" src="{{ url_for('static', filename='img/vault-eye.svg') }}" alt="" width="132" height="90">
+        <div class="wordmark" role="img" aria-label="Vault">VΛULT</div>
+        <p class="tagline">Your Files.<br>Your Control.</p>
       </div>
+
+      <nav id="side-nav" class="nav" aria-label="Sections">
+        <button type="button" class="nav-item" data-nav="transfer"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10"/></svg><span>Transfer</span></button>
+        <button type="button" class="nav-item" data-nav="activity"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Activity</span></button>
+        <button type="button" class="nav-item" data-nav="devices"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.6"/><rect x="13" y="9" width="8" height="11" rx="1.8"/><path d="M6 18h5"/></svg><span>Devices</span></button>
+        <button type="button" class="nav-item" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+        <button type="button" class="nav-item" data-nav="about"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg><span>About</span></button>
+      </nav>
+
+      <div class="secure">
+        <svg class="ico shield" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+        <strong>Secure &amp; Private</strong>
+        <small>Your files never reach our servers.</small>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="top">
+        <div class="pills">
+          <div id="conn-pill" class="pill" data-state="offline">
+            <i class="dot" aria-hidden="true"></i><strong id="conn-label">Not connected</strong><svg class="ico pill-shield" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="pill soft" id="sync-pill"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.6"/><rect x="13" y="9" width="8" height="11" rx="1.8"/><path d="M6 18h5"/></svg><span id="sync-label">Waiting for your device</span></div>
+        </div>
+
+        <div id="account-menu" class="account" hidden>
+          <button id="menu-btn" type="button" class="account-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-list">
+            <span id="menu-avatar" class="avatar" aria-hidden="true">?</span>
+            <span id="menu-name" class="account-name"></span>
+            <svg class="ico account-gear" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <svg class="ico account-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="menu-list" class="menu" hidden>
+            <div class="menu-head">
+              <span id="menu-avatar-big" class="avatar" aria-hidden="true">?</span>
+              <div><strong id="menu-title">My account</strong><small id="menu-email"></small></div>
+            </div>
+            <button id="menu-settings" type="button" class="menu-item"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+            <button id="about-btn" type="button" class="menu-item" aria-expanded="false" aria-controls="about-view" hidden><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg><span>About Vault</span></button>
+            <button id="menu-logout" type="button" class="menu-item"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
+          </div>
+        </div>
+      </header>
+
+      <p id="status" class="toast" role="status" aria-live="polite">Loading...</p>
+
+      <main>
+        <div class="mobile-brand">
+          <img class="eye" src="{{ url_for('static', filename='img/vault-eye.svg') }}" alt="" width="132" height="90">
+          <div class="wordmark" aria-hidden="true">VΛULT</div>
+          <p class="tagline">Your Files.<br>Your Control.</p>
+        </div>
+
+        <section class="panel">
+          <div class="card-head">
+            <div id="home-tabs" class="hometabs" role="tablist" aria-label="Transfer">
+              <button id="home-tab-send" type="button" role="tab" class="hometab" aria-selected="true" aria-controls="pane-send" data-home="send"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10"/></svg><span>Send Files</span></button>
+              <button id="home-tab-receive" type="button" role="tab" class="hometab" aria-selected="false" aria-controls="pane-receive" data-home="receive" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Receive Files</span></button>
+              <button id="home-tab-text" type="button" role="tab" class="hometab hometab-text" aria-selected="false" aria-controls="clip-box" data-home="text" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span>Text</span><i class="tab-dot" aria-hidden="true"></i></button>
+              <i id="home-ink" class="tab-ink" aria-hidden="true"></i>
+            </div>
+            <button id="settings-btn" type="button" class="gear" aria-expanded="false" aria-controls="settings-view" aria-label="Settings" title="Settings" hidden>
+              <svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            </button>
+          </div>
+
       <section id="login-view" hidden>
-        <p class="eyebrow">Private transfer</p>
-        <h1>A locked door between your phone and your PC.</h1>
-        <p class="lead">Sign in, pick one folder, and Vault delivers your photos and videos straight into it.</p>
-        <button id="login-btn" type="button" class="btn primary">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.600-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22zM6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200L6.400 14zM12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10C7.200 7.700 9.400 5.900 12 5.900z"/></svg>
-          Continue with Google
+              <p class="eyebrow">Private transfer</p>
+              <h1>A locked door between your phone and your PC.</h1>
+              <p class="lead">Sign in, pick one folder, and Vault delivers your photos and videos straight into it.</p>
+              <button id="login-btn" type="button" class="btn primary">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.600-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22zM6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200L6.400 14zM12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10C7.200 7.700 9.400 5.900 12 5.900z"/></svg>
+                Continue with Google
+              </button>
+              <label class="check"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
+              <p class="hint">Only tick this on a device that is yours. It lasts up to 14 days, and removing devices still asks you to sign in again.</p>
+              <ul class="facts">
+                <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Non-exportable device key</li>
+                <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>One receiving folder you choose</li>
+                <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Session kept in a secure cookie</li>
+              </ul>
+            </section>
+
+          <section id="app-view" hidden>
+            <div id="settings-view" hidden>
+                      <div class="acct">
+                        <span id="settings-avatar" class="avatar" aria-hidden="true"></span>
+                        <div class="acct-text">
+                          <strong id="settings-email"></strong>
+                          <small>Signed in with Google</small>
+                        </div>
+                        <button id="settings-done" type="button" class="btn ghost small">Done</button>
+                      </div>
+
+                      <div class="tabs" role="tablist" aria-label="Settings sections">
+                        <button id="tab-devices" type="button" role="tab" class="tab" aria-selected="true" aria-controls="tabpanel-devices">Devices</button>
+                        <button id="tab-activity" type="button" role="tab" class="tab" aria-selected="false" aria-controls="tabpanel-activity" tabindex="-1">Activity</button>
+                        <button id="tab-security" type="button" role="tab" class="tab" aria-selected="false" aria-controls="tabpanel-security" tabindex="-1">Security</button>
+                        <i id="tab-ink" class="tab-ink" aria-hidden="true"></i>
+                      </div>
+
+                      <div id="tabpanel-devices" role="tabpanel" aria-labelledby="tab-devices">
+                        <ul id="settings-devices" class="sdevices"></ul>
+                        <p id="settings-devices-hint" class="hint"></p>
+                      </div>
+
+                      <div id="tabpanel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+                        <p id="history-summary" class="hint"></p>
+                        <ul id="history-list" class="history"></ul>
+                        <p id="history-empty" class="hint" hidden>Files you send or receive will show up here. Only the number of files and their size are kept, never their names.</p>
+                      </div>
+
+                      <div id="tabpanel-security" role="tabpanel" aria-labelledby="tab-security" hidden>
+                        <dl class="meta">
+                          <div><dt>Signed in</dt><dd id="sec-signed-in"></dd></div>
+                          <div><dt>This session ends</dt><dd id="sec-expires"></dd></div>
+                          <div><dt>Verified by</dt><dd>Google, checked again on every request</dd></div>
+                        </dl>
+                        <ul class="facts">
+                          <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Each device key stays inside its own browser</li>
+                          <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Removing a device asks you to sign in again</li>
+                        </ul>
+                        <div class="row">
+                          <button id="logout-btn" type="button" class="btn ghost">Sign out</button>
+                          <button id="logout-all-btn" type="button" class="btn danger">Sign out everywhere</button>
+                        </div>
+                      </div>
+                    </div>
+
+            <div id="about-view" hidden>
+                      <div class="acct">
+                        <span class="avatar" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg></span>
+                        <div class="acct-text">
+                          <strong>About Vault</strong>
+                          <small>How it works and how it is protected</small>
+                        </div>
+                        <button id="about-done" type="button" class="btn ghost small">Done</button>
+                      </div>
+
+                      <div class="tabs" role="tablist" aria-label="About sections">
+                        <button id="about-tab-how" type="button" role="tab" class="tab" aria-selected="true" aria-controls="about-tabpanel-how">How it works</button>
+                        <button id="about-tab-options" type="button" role="tab" class="tab" aria-selected="false" aria-controls="about-tabpanel-options" tabindex="-1">Options</button>
+                        <button id="about-tab-security" type="button" role="tab" class="tab" aria-selected="false" aria-controls="about-tabpanel-security" tabindex="-1">Security</button>
+                        <i id="about-tab-ink" class="tab-ink" aria-hidden="true"></i>
+                      </div>
+
+                      <div id="about-tabpanel-how" role="tabpanel" aria-labelledby="about-tab-how">
+                        <p class="eyebrow">The route a file takes</p>
+                        <div class="about-flow">
+                          <div class="about-nodes">
+                            <div class="about-node"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>Your phone</div>
+                            <i class="about-wire" aria-hidden="true"></i>
+                            <div class="about-node" data-key="true"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Encrypted link</div>
+                            <i class="about-wire" aria-hidden="true"></i>
+                            <div class="about-node"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Your computer</div>
+                          </div>
+                          <p>Straight from one device to the other. Vault’s server only introduces them, so your files never pass through it or sit on it.</p>
+                        </div>
+
+                        <p class="eyebrow about-gap">Step by step</p>
+                        <ol class="about-steps">
+                          <li><div><strong>Sign in with Google</strong><span>Vault knows it is you, and nobody else, before anything happens.</span></div></li>
+                          <li><div><strong>Set up your computer</strong><span>Pick the one folder that receives files. This computer gets a private device key that never leaves its browser.</span></div></li>
+                          <li><div><strong>Pair your phone</strong><span>Enter the short code your computer shows. From then on the two trust each other.</span></div></li>
+                          <li><div><strong>Send</strong><span>Each file is cut into 8 MB blocks. Every block is checked on arrival, and the whole file is checked again at the end.</span></div></li>
+                        </ol>
+
+                        <div class="about-note">
+                          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+                          <div><strong>On different networks?</strong><p>If a direct route is blocked, an encrypted relay carries the data. It only ever sees scrambled bytes.</p></div>
+                        </div>
+                      </div>
+
+                      <div id="about-tabpanel-options" role="tabpanel" aria-labelledby="about-tab-options" hidden>
+                        <ul class="about-list">
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg></span><div><strong>Send files to your phone</strong><p>Press Send files, or drag and drop onto the computer window. Any type of file, any size, at original quality: photos, videos, documents, archives and more. To send a folder, zip it first.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg></span><div><strong>Shared text box</strong><p>Paste a link or a short note on one device and it appears on the other at once.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><strong>One receiving folder</strong><p>Your computer saves into the folder you choose, and you can change it any time. On the phone, photos and videos go to the gallery and other files to the Files app.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4"/></svg></span><div><strong>Picks up where it stopped</strong><p>If the connection drops or a device is closed, Vault retries by itself and carries on from the last checked block. You can also tap Resume.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><strong>Pair with a QR code</strong><p>Point your phone’s camera at the code your computer shows, or open its link, and the code is filled in for you. One tap to pair, then approve it on the computer.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="4" width="12" height="9" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/></svg></span><div><strong>Up to 3 computers and 3 phones</strong><p>See each one under Settings. Every device shows a short code you can match against the other screen.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Keep me signed in</strong><p>Optional, up to 14 days. Only use it on a device that is yours.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><div><strong>Install on this device</strong><p>Add Vault to your home screen or desktop, so it opens like an app.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><div><strong>Activity, without names</strong><p>Settings keeps only how many files moved and how big they were, never what they were called.</p></div></li>
+                        </ul>
+                      </div>
+
+                      <div id="about-tabpanel-security" role="tabpanel" aria-labelledby="about-tab-security" hidden>
+                        <ul class="about-list">
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div><strong>Your Google account is the front door</strong><p>Sign-in is checked again on every request, and the session lives in a secure cookie that pages cannot read.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><div><strong>Pairing is short and strict</strong><p>A pairing code, QR code or link works once and expires after 2 minutes. It only works for someone signed in to your account, and your computer shows whether the phone is on its network before you approve that exact device.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><div><strong>A key that cannot leave</strong><p>Each device makes its own key inside its browser. It cannot be exported, and every transfer request is signed with it.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><strong>Encrypted, device to device</strong><p>The link between your devices is encrypted. A relay, when needed, only forwards data it cannot read.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><strong>Every block is verified</strong><p>SHA-256 is checked on each 8 MB block and again on the whole file. Anything damaged or tampered with is rejected, not saved.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 3.7 3.7 0 0 1 17 18z"/><path d="M4 4l16 16"/></svg></span><div><strong>Nothing is stored on our server</strong><p>Files never touch it. Only the pairing details and the count and size of past transfers are kept.</p></div></li>
+                          <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>You stay in control</strong><p>Remove a device any time. Removing one asks you to sign in again, and Sign out everywhere ends every session.</p></div></li>
+                        </ul>
+                      </div>
+                    </div>
+
+            <div id="enroll-view" hidden>
+                      <p class="eyebrow">Step into the vault</p>
+                      <h2>Set up this computer</h2>
+                      <p class="lead">Files from your phone will be saved into one folder that you choose.</p>
+                      <p id="browser-warning" class="warn" hidden>Setup needs Chrome or Edge on a computer. Open Vault on your computer to set it up.</p>
+
+                      <ol class="steps">
+                        <li id="step-name"><span>1</span>Name it</li>
+                        <li id="step-folder"><span>2</span>Folder</li>
+                        <li id="step-finish"><span>3</span>Lock it in</li>
+                      </ol>
+
+                      <label for="device-name">Computer name</label>
+                      <input id="device-name" type="text" maxlength="40" placeholder="Home PC" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+
+                      <div class="row">
+                        <button id="folder-btn" type="button" class="btn ghost">Choose folder</button>
+                        <p class="path">Folder: <strong id="folder-label">none chosen</strong></p>
+                      </div>
+                      <button id="enroll-btn" type="button" class="btn primary wide" disabled>Finish setup</button>
+                    </div>
+
+            <div id="desktop-view" hidden>
+              <div id="pane-send" class="pane" role="tabpanel" aria-labelledby="home-tab-send">
+                <div id="send-box" class="sendbox" hidden>
+                  <div id="send-zone" class="dropzone">
+                    <svg class="ico drop-ico" viewBox="0 0 24 24" width="62" height="62" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7z"/><path d="M12 16v-6m0 0-3 3m3-3 3 3"/></svg>
+                    <p class="drop-title">Drag &amp; drop files here</p>
+                    <p class="drop-sub">or click to browse</p>
+                  </div>
+                  <p class="drop-hint"><span>Supports all file types</span><i aria-hidden="true"></i><span>No server storage</span></p>
+                  <button id="send-btn" type="button" class="btn primary big"><svg class="ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10"/></svg>Send Files</button>
+                  <input id="send-input" type="file" multiple hidden>
+                </div>
+
+                <div id="pair-box" class="pairbox" hidden>
+                  <div id="pair-share">
+                    <p class="lead">On your phone, point the camera at this code. Or open Vault, sign in, and enter the code below it.</p>
+                    <div id="pair-qr" class="qr" role="img" aria-label="QR code that pairs your phone"></div>
+                    <p id="pair-code" class="code"></p>
+                    <div class="row">
+                      <input id="pair-link" class="linkfield" type="text" readonly spellcheck="false" aria-label="Pairing link">
+                      <button id="copy-link-btn" type="button" class="btn ghost">Copy link</button>
+                    </div>
+                    <p id="pair-timer" class="hint"></p>
+                  </div>
+                  <div id="pair-confirm" hidden>
+                    <p><strong id="pair-phone-name"></strong> wants to pair. Your phone must show this same code:</p>
+                    <p id="pair-nearby" class="hint"></p>
+                    <p id="pair-fingerprint" class="code small"></p>
+                    <div class="row">
+                      <button id="approve-btn" type="button" class="btn primary">Approve</button>
+                      <button id="reject-btn" type="button" class="btn danger">Reject</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row actions">
+                  <button id="pair-btn" type="button" class="btn ghost"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Pair a phone</button>
+                </div>
+              </div>
+
+              <div id="pane-receive" class="pane" role="tabpanel" aria-labelledby="home-tab-receive" hidden>
+                <p class="eyebrow live"><i aria-hidden="true"></i>Receiving</p>
+                <h2 id="desktop-name"></h2>
+                <dl class="meta">
+                  <div><dt>Receiving folder</dt><dd id="desktop-folder"></dd></div>
+                  <div><dt>Access</dt><dd id="folder-access"></dd></div>
+                  <div><dt>Phones</dt><dd id="phone-status"></dd></div>
+                </dl>
+                <button id="regrant-btn" type="button" class="btn primary" hidden>Allow folder access</button>
+                <div class="row actions">
+                  <button id="change-folder-btn" type="button" class="btn ghost"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Change folder</button>
+                </div>
+                <button id="remove-btn" type="button" class="btn danger">Remove this computer</button>
+              </div>
+            </div>
+
+            <div id="pair-view" hidden>
+              <p class="eyebrow">Step into the vault</p>
+              <h2>Pair this device</h2>
+              <p class="lead">On your computer, open Vault and choose "Pair a phone". Scan its QR code with your camera, or enter the code it shows.</p>
+              <label for="pair-code-input">Code</label>
+              <input id="pair-code-input" class="code-input" type="text" maxlength="9" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+              <label for="phone-name">Name for this device</label>
+              <input id="phone-name" type="text" maxlength="40" placeholder="My phone" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+              <button id="claim-btn" type="button" class="btn primary wide" disabled>Pair</button>
+              <div id="claim-wait" class="pairbox" hidden>
+                <p class="lead">Waiting for approval on your computer. Check that it shows this same code:</p>
+                <p id="claim-fingerprint" class="code small"></p>
+              </div>
+            </div>
+
+            <div id="phone-view" hidden>
+              <div id="pane-send-phone" class="pane" role="tabpanel" aria-labelledby="home-tab-send">
+                <div id="phone-send" class="sendbox" hidden>
+                  <div class="dropzone">
+                    <svg class="ico drop-ico" viewBox="0 0 24 24" width="62" height="62" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7z"/><path d="M12 16v-6m0 0-3 3m3-3 3 3"/></svg>
+                    <p class="drop-title">Send to your computer</p>
+                    <p class="drop-sub">Photos, videos and files, any size</p>
+                  </div>
+                  <p class="drop-hint"><span>Supports all file types</span><i aria-hidden="true"></i><span>No server storage</span></p>
+                  <div class="row">
+                    <button id="send-photos-btn" type="button" class="btn primary big"><svg class="ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10"/></svg>Send photos &amp; videos</button>
+                    <button id="send-files-btn" type="button" class="btn ghost">Send files</button>
+                  </div>
+                  <input id="send-photos-input" type="file" accept="image/*,video/*" multiple hidden>
+                  <input id="send-files-input" type="file" multiple hidden>
+                  <p class="hint">Keep this page open on both devices while files move.</p>
+                </div>
+              </div>
+
+              <div id="pane-receive-phone" class="pane" role="tabpanel" aria-labelledby="home-tab-receive" hidden>
+                <p class="eyebrow live"><i aria-hidden="true"></i>Paired</p>
+                <h2 id="phone-view-name"></h2>
+                <p class="lead empty-note">Files your computer sends will appear here for you to accept.</p>
+
+                <div id="incoming" class="pairbox" hidden>
+                  <p id="incoming-text" class="lead"></p>
+                  <div class="row">
+                    <button id="incoming-accept" type="button" class="btn primary">Accept</button>
+                    <button id="incoming-decline" type="button" class="btn danger">Decline</button>
+                  </div>
+                </div>
+
+                <div id="received-box" class="pairbox" hidden>
+                  <p id="received-text" class="lead"></p>
+                  <div class="row">
+                    <button id="save-gallery-btn" type="button" class="btn primary" hidden></button>
+                    <button id="save-files-btn" type="button" class="btn ghost" hidden></button>
+                  </div>
+                  <p id="received-hint" class="hint"></p>
+                </div>
+
+                <div class="row">
+                  <button id="remove-self-btn" type="button" class="btn danger">Remove this device</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="other-view" hidden>
+                      <p id="other-eyebrow" class="eyebrow">Another door is open</p>
+                      <h2 id="other-title">Already set up elsewhere</h2>
+                      <p id="other-lead" class="lead">This account is set up on another computer, or this browser's data was cleared.</p>
+                      <ul id="device-list" class="devices"></ul>
+                    </div>
+          </section>
+
+          <div id="peers-box" class="pairbox" hidden>
+                  <p class="eyebrow"><i id="session-dot" class="dot" data-state="offline" aria-hidden="true"></i><span id="session-title">Checking...</span></p>
+                  <ul id="peer-list" class="peers"></ul>
+                </div>
+
+          <div id="clip-box" class="pairbox" hidden>
+                  <p class="eyebrow">Shared text <span id="clip-status" class="clip-status" data-state="offline" role="status">Waiting</span></p>
+                  <label for="clip-input" class="sr-only">Text shared between your devices</label>
+                  <textarea id="clip-input" class="clip-input" maxlength="100000" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste a link, note or letter here. It appears on your other device."></textarea>
+                  <div class="row">
+                    <button id="clip-copy" type="button" class="btn ghost small">Copy</button>
+                    <button id="clip-clear" type="button" class="btn ghost small">Clear</button>
+                    <button id="clip-close" type="button" class="btn primary small clip-close">Done</button>
+                  </div>
+                  <p class="hint">Goes straight between your devices and is never stored. It disappears when you close Vault.</p>
+                </div>
+
+          <div id="install-box" class="row" hidden>
+                  <button id="install-btn" type="button" class="btn ghost small" hidden>Install Vault on this device</button>
+                  <p id="install-ios" class="hint" hidden>To install Vault: tap the Share button, then "Add to Home Screen".</p>
+                </div>
+
+          <div id="transfer" class="transfer" data-state="loading" role="status" aria-live="polite" hidden>
+                  <div class="transfer-text">
+                    <strong id="transfer-title"></strong>
+                    <span id="transfer-detail"></span>
+                  </div>
+                  <div class="bar" aria-hidden="true"><i id="transfer-bar"></i></div>
+                  <div class="row">
+                    <button id="transfer-resume" type="button" class="btn ghost small" hidden>Resume</button>
+                    <button id="transfer-cancel" type="button" class="btn ghost small" hidden>Cancel</button>
+                  </div>
+                </div>
+        </section>
+
+        <button id="clip-fab" type="button" class="clip-fab" data-state="offline" aria-controls="clip-box" aria-expanded="false" hidden>
+          <i aria-hidden="true"></i>Text
         </button>
-        <label class="check"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
-        <p class="hint">Only tick this on a device that is yours. It lasts up to 14 days, and removing devices still asks you to sign in again.</p>
-        <ul class="facts">
-          <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Non-exportable device key</li>
-          <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>One receiving folder you choose</li>
-          <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Session kept in a secure cookie</li>
-        </ul>
-      </section>
-
-      <section id="app-view" hidden>
-        <div id="settings-view" hidden>
-          <div class="acct">
-            <span id="settings-avatar" class="avatar" aria-hidden="true"></span>
-            <div class="acct-text">
-              <strong id="settings-email"></strong>
-              <small>Signed in with Google</small>
-            </div>
-            <button id="settings-done" type="button" class="btn ghost small">Done</button>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="Settings sections">
-            <button id="tab-devices" type="button" role="tab" class="tab" aria-selected="true" aria-controls="tabpanel-devices">Devices</button>
-            <button id="tab-activity" type="button" role="tab" class="tab" aria-selected="false" aria-controls="tabpanel-activity" tabindex="-1">Activity</button>
-            <button id="tab-security" type="button" role="tab" class="tab" aria-selected="false" aria-controls="tabpanel-security" tabindex="-1">Security</button>
-            <i id="tab-ink" class="tab-ink" aria-hidden="true"></i>
-          </div>
-
-          <div id="tabpanel-devices" role="tabpanel" aria-labelledby="tab-devices">
-            <ul id="settings-devices" class="sdevices"></ul>
-            <p id="settings-devices-hint" class="hint"></p>
-          </div>
-
-          <div id="tabpanel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
-            <p id="history-summary" class="hint"></p>
-            <ul id="history-list" class="history"></ul>
-            <p id="history-empty" class="hint" hidden>Files you send or receive will show up here. Only the number of files and their size are kept, never their names.</p>
-          </div>
-
-          <div id="tabpanel-security" role="tabpanel" aria-labelledby="tab-security" hidden>
-            <dl class="meta">
-              <div><dt>Signed in</dt><dd id="sec-signed-in"></dd></div>
-              <div><dt>This session ends</dt><dd id="sec-expires"></dd></div>
-              <div><dt>Verified by</dt><dd>Google, checked again on every request</dd></div>
-            </dl>
-            <ul class="facts">
-              <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Each device key stays inside its own browser</li>
-              <li><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Removing a device asks you to sign in again</li>
-            </ul>
-            <div class="row">
-              <button id="logout-btn" type="button" class="btn ghost">Sign out</button>
-              <button id="logout-all-btn" type="button" class="btn danger">Sign out everywhere</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="about-view" hidden>
-          <div class="acct">
-            <span class="avatar" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg></span>
-            <div class="acct-text">
-              <strong>About Vault</strong>
-              <small>How it works and how it is protected</small>
-            </div>
-            <button id="about-done" type="button" class="btn ghost small">Done</button>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="About sections">
-            <button id="about-tab-how" type="button" role="tab" class="tab" aria-selected="true" aria-controls="about-tabpanel-how">How it works</button>
-            <button id="about-tab-options" type="button" role="tab" class="tab" aria-selected="false" aria-controls="about-tabpanel-options" tabindex="-1">Options</button>
-            <button id="about-tab-security" type="button" role="tab" class="tab" aria-selected="false" aria-controls="about-tabpanel-security" tabindex="-1">Security</button>
-            <i id="about-tab-ink" class="tab-ink" aria-hidden="true"></i>
-          </div>
-
-          <div id="about-tabpanel-how" role="tabpanel" aria-labelledby="about-tab-how">
-            <p class="eyebrow">The route a file takes</p>
-            <div class="about-flow">
-              <div class="about-nodes">
-                <div class="about-node"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>Your phone</div>
-                <i class="about-wire" aria-hidden="true"></i>
-                <div class="about-node" data-key="true"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Encrypted link</div>
-                <i class="about-wire" aria-hidden="true"></i>
-                <div class="about-node"><span class="about-disc"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Your computer</div>
+        <div id="clip-backdrop" class="clip-backdrop" aria-hidden="true"></div>
+        <div id="drop-overlay" class="drop-overlay" data-ok="false" aria-hidden="true" hidden>
+                <p id="drop-text" class="drop-text"></p>
               </div>
-              <p>Straight from one device to the other. Vault’s server only introduces them, so your files never pass through it or sit on it.</p>
-            </div>
+      </main>
 
-            <p class="eyebrow about-gap">Step by step</p>
-            <ol class="about-steps">
-              <li><div><strong>Sign in with Google</strong><span>Vault knows it is you, and nobody else, before anything happens.</span></div></li>
-              <li><div><strong>Set up your computer</strong><span>Pick the one folder that receives files. This computer gets a private device key that never leaves its browser.</span></div></li>
-              <li><div><strong>Pair your phone</strong><span>Enter the short code your computer shows. From then on the two trust each other.</span></div></li>
-              <li><div><strong>Send</strong><span>Each file is cut into 8 MB blocks. Every block is checked on arrival, and the whole file is checked again at the end.</span></div></li>
-            </ol>
-
-            <div class="about-note">
-              <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
-              <div><strong>On different networks?</strong><p>If a direct route is blocked, an encrypted relay carries the data. It only ever sees scrambled bytes.</p></div>
-            </div>
-          </div>
-
-          <div id="about-tabpanel-options" role="tabpanel" aria-labelledby="about-tab-options" hidden>
-            <ul class="about-list">
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg></span><div><strong>Send files to your phone</strong><p>Press Send files, or drag and drop onto the computer window. Any type of file, any size, at original quality: photos, videos, documents, archives and more. To send a folder, zip it first.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg></span><div><strong>Shared text box</strong><p>Paste a link or a short note on one device and it appears on the other at once.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><strong>One receiving folder</strong><p>Your computer saves into the folder you choose, and you can change it any time. On the phone, photos and videos go to the gallery and other files to the Files app.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4"/></svg></span><div><strong>Picks up where it stopped</strong><p>If the connection drops or a device is closed, Vault retries by itself and carries on from the last checked block. You can also tap Resume.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><strong>Pair with a QR code</strong><p>Point your phone’s camera at the code your computer shows, or open its link, and the code is filled in for you. One tap to pair, then approve it on the computer.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="4" width="12" height="9" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/></svg></span><div><strong>Up to 3 computers and 3 phones</strong><p>See each one under Settings. Every device shows a short code you can match against the other screen.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Keep me signed in</strong><p>Optional, up to 14 days. Only use it on a device that is yours.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><div><strong>Install on this device</strong><p>Add Vault to your home screen or desktop, so it opens like an app.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><div><strong>Activity, without names</strong><p>Settings keeps only how many files moved and how big they were, never what they were called.</p></div></li>
-            </ul>
-          </div>
-
-          <div id="about-tabpanel-security" role="tabpanel" aria-labelledby="about-tab-security" hidden>
-            <ul class="about-list">
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div><strong>Your Google account is the front door</strong><p>Sign-in is checked again on every request, and the session lives in a secure cookie that pages cannot read.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><div><strong>Pairing is short and strict</strong><p>A pairing code, QR code or link works once and expires after 2 minutes. It only works for someone signed in to your account, and your computer shows whether the phone is on its network before you approve that exact device.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.3 11.7 20 3M16 7l3 3M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><div><strong>A key that cannot leave</strong><p>Each device makes its own key inside its browser. It cannot be exported, and every transfer request is signed with it.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><strong>Encrypted, device to device</strong><p>The link between your devices is encrypted. A relay, when needed, only forwards data it cannot read.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><strong>Every block is verified</strong><p>SHA-256 is checked on each 8 MB block and again on the whole file. Anything damaged or tampered with is rejected, not saved.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 3.7 3.7 0 0 1 17 18z"/><path d="M4 4l16 16"/></svg></span><div><strong>Nothing is stored on our server</strong><p>Files never touch it. Only the pairing details and the count and size of past transfers are kept.</p></div></li>
-              <li class="about-item"><span class="about-bubble"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>You stay in control</strong><p>Remove a device any time. Removing one asks you to sign in again, and Sign out everywhere ends every session.</p></div></li>
-            </ul>
-          </div>
+      <footer id="statusbar" class="statusbar">
+        <div class="stat">
+          <i id="stat-dot" class="dot big" data-state="offline" aria-hidden="true"></i>
+          <div><strong id="stat-conn">Not connected</strong><small><svg class="ico mini" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure &amp; Private</span></small></div>
         </div>
-
-        <div id="enroll-view" hidden>
-          <p class="eyebrow">Step into the vault</p>
-          <h2>Set up this computer</h2>
-          <p class="lead">Files from your phone will be saved into one folder that you choose.</p>
-          <p id="browser-warning" class="warn" hidden>Setup needs Chrome or Edge on a computer. Open Vault on your computer to set it up.</p>
-
-          <ol class="steps">
-            <li id="step-name"><span>1</span>Name it</li>
-            <li id="step-folder"><span>2</span>Folder</li>
-            <li id="step-finish"><span>3</span>Lock it in</li>
-          </ol>
-
-          <label for="device-name">Computer name</label>
-          <input id="device-name" type="text" maxlength="40" placeholder="Home PC" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-
-          <div class="row">
-            <button id="folder-btn" type="button" class="btn ghost">Choose folder</button>
-            <p class="path">Folder: <strong id="folder-label">none chosen</strong></p>
-          </div>
-          <button id="enroll-btn" type="button" class="btn primary wide" disabled>Finish setup</button>
+        <div class="stat stat-devices">
+          <svg class="ico stat-ico" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.6"/><rect x="13" y="9" width="8" height="11" rx="1.8"/><path d="M6 18h5"/></svg>
+          <div><strong id="stat-paired">Paired devices</strong><small id="stat-names"></small></div>
         </div>
-
-        <div id="desktop-view" hidden>
-          <p class="eyebrow live"><i aria-hidden="true"></i>Receiving</p>
-          <h2 id="desktop-name"></h2>
-          <dl class="meta">
-            <div><dt>Receiving folder</dt><dd id="desktop-folder"></dd></div>
-            <div><dt>Access</dt><dd id="folder-access"></dd></div>
-            <div><dt>Phones</dt><dd id="phone-status"></dd></div>
-          </dl>
-          <button id="regrant-btn" type="button" class="btn primary" hidden>Allow folder access</button>
-          <div id="send-box" class="sendbox" hidden>
-            <svg class="drop-ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-            <button id="send-btn" type="button" class="btn primary">Send files to phone</button>
-            <input id="send-input" type="file" multiple hidden>
-            <p class="hint">Or drop files here. Photos, videos, documents and zip files all work, any size.</p>
-          </div>
-          <div id="pair-box" class="pairbox" hidden>
-            <div id="pair-share">
-              <p class="lead">On your phone, point the camera at this code. Or open Vault, sign in, and enter the code below it.</p>
-              <div id="pair-qr" class="qr" role="img" aria-label="QR code that pairs your phone"></div>
-              <p id="pair-code" class="code"></p>
-              <div class="row">
-                <input id="pair-link" class="linkfield" type="text" readonly spellcheck="false" aria-label="Pairing link">
-                <button id="copy-link-btn" type="button" class="btn ghost">Copy link</button>
-              </div>
-              <p id="pair-timer" class="hint"></p>
-            </div>
-            <div id="pair-confirm" hidden>
-              <p><strong id="pair-phone-name"></strong> wants to pair. Your phone must show this same code:</p>
-                <p id="pair-nearby" class="hint"></p>
-              <p id="pair-fingerprint" class="code small"></p>
-              <div class="row">
-                <button id="approve-btn" type="button" class="btn primary">Approve</button>
-                <button id="reject-btn" type="button" class="btn danger">Reject</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="row actions">
-            <button id="pair-btn" type="button" class="btn ghost">Pair a phone</button>
-            <button id="change-folder-btn" type="button" class="btn ghost">Change folder</button>
-          </div>
-          <button id="remove-btn" type="button" class="btn danger">Remove this computer</button>
+        <div class="stat stat-activity">
+          <svg class="ico stat-ico" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><strong>Last activity</strong><small id="stat-last">No transfers yet</small></div>
         </div>
-
-        <div id="pair-view" hidden>
-          <p class="eyebrow">Step into the vault</p>
-          <h2>Pair this device</h2>
-          <p class="lead">On your computer, open Vault and choose "Pair a phone". Scan its QR code with your camera, or enter the code it shows.</p>
-          <label for="pair-code-input">Code</label>
-          <input id="pair-code-input" class="code-input" type="text" maxlength="9" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
-          <label for="phone-name">Name for this device</label>
-          <input id="phone-name" type="text" maxlength="40" placeholder="My phone" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-          <button id="claim-btn" type="button" class="btn primary wide" disabled>Pair</button>
-          <div id="claim-wait" class="pairbox" hidden>
-            <p class="lead">Waiting for approval on your computer. Check that it shows this same code:</p>
-            <p id="claim-fingerprint" class="code small"></p>
-          </div>
-        </div>
-
-        <div id="clip-box" class="pairbox" hidden>
-        <p class="eyebrow">Shared text <span id="clip-status" class="clip-status" data-state="offline" role="status">Waiting</span></p>
-        <label for="clip-input" class="sr-only">Text shared between your devices</label>
-        <textarea id="clip-input" class="clip-input" maxlength="100000" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste a link, note or letter here. It appears on your other device."></textarea>
-        <div class="row">
-          <button id="clip-copy" type="button" class="btn ghost small">Copy</button>
-          <button id="clip-clear" type="button" class="btn ghost small">Clear</button>
-          <button id="clip-close" type="button" class="btn primary small clip-close">Done</button>
-        </div>
-        <p class="hint">Goes straight between your devices and is never stored. It disappears when you close Vault.</p>
-      </div>
-
-      <button id="clip-fab" type="button" class="clip-fab" data-state="offline" aria-controls="clip-box" aria-expanded="false" hidden>
-        <i aria-hidden="true"></i>Text
-      </button>
-      <div id="clip-backdrop" class="clip-backdrop" aria-hidden="true"></div>
-
-      <div id="drop-overlay" class="drop-overlay" data-ok="false" aria-hidden="true" hidden>
-        <p id="drop-text" class="drop-text"></p>
-      </div>
-        <div id="phone-view" hidden>
-          <p class="eyebrow live"><i aria-hidden="true"></i>Paired</p>
-          <h2 id="phone-view-name"></h2>
-          <p class="lead">This device is paired with your computer.</p>
-
-          <div id="phone-send" class="sendbox" hidden>
-            <div class="row">
-              <button id="send-photos-btn" type="button" class="btn primary">Send photos &amp; videos</button>
-              <button id="send-files-btn" type="button" class="btn ghost">Send files</button>
-            </div>
-            <input id="send-photos-input" type="file" accept="image/*,video/*" multiple hidden>
-            <input id="send-files-input" type="file" multiple hidden>
-            <p class="hint">Keep this page open on both devices while files move.</p>
-          </div>
-
-          <div id="incoming" class="pairbox" hidden>
-            <p id="incoming-text" class="lead"></p>
-            <div class="row">
-              <button id="incoming-accept" type="button" class="btn primary">Accept</button>
-              <button id="incoming-decline" type="button" class="btn danger">Decline</button>
-            </div>
-          </div>
-
-          <div id="received-box" class="pairbox" hidden>
-            <p id="received-text" class="lead"></p>
-            <div class="row">
-              <button id="save-gallery-btn" type="button" class="btn primary" hidden></button>
-              <button id="save-files-btn" type="button" class="btn ghost" hidden></button>
-            </div>
-            <p id="received-hint" class="hint"></p>
-          </div>
-
-          <div class="row">
-            <button id="remove-self-btn" type="button" class="btn danger">Remove this device</button>
-          </div>
-        </div>
-
-        <div id="other-view" hidden>
-          <p id="other-eyebrow" class="eyebrow">Another door is open</p>
-          <h2 id="other-title">Already set up elsewhere</h2>
-          <p id="other-lead" class="lead">This account is set up on another computer, or this browser's data was cleared.</p>
-          <ul id="device-list" class="devices"></ul>
-        </div>
-      </section>
-
-      <div id="peers-box" class="pairbox" hidden>
-        <p class="eyebrow"><i id="session-dot" class="dot" data-state="offline" aria-hidden="true"></i><span id="session-title">Checking...</span></p>
-        <ul id="peer-list" class="peers"></ul>
-      </div>
-
-      <div id="install-box" class="row" hidden>
-        <button id="install-btn" type="button" class="btn ghost small" hidden>Install Vault on this device</button>
-        <p id="install-ios" class="hint" hidden>To install Vault: tap the Share button, then "Add to Home Screen".</p>
-      </div>
-
-      <div id="transfer" class="transfer" data-state="loading" role="status" aria-live="polite" hidden>
-        <div class="transfer-text">
-          <strong id="transfer-title"></strong>
-          <span id="transfer-detail"></span>
-        </div>
-        <div class="bar" aria-hidden="true"><i id="transfer-bar"></i></div>
-        <div class="row">
-          <button id="transfer-resume" type="button" class="btn ghost small" hidden>Resume</button>
-          <button id="transfer-cancel" type="button" class="btn ghost small" hidden>Cancel</button>
-        </div>
-      </div>
-    </section>
-  </main>
+      </footer>
+    </div>
+  </div>
 
   <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

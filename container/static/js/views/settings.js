@@ -40,6 +40,7 @@ function selectTab(name, { focus = false } = {}) {
   tab = name;
   for (const id of TABS) {
     const on = id === name;
+    document.body.dataset.stab = name;               // the sidebar lights up the matching item
     $(`tab-${id}`).setAttribute("aria-selected", String(on));
     $(`tab-${id}`).tabIndex = on ? 0 : -1;
     $(`tabpanel-${id}`).hidden = !on;
@@ -196,8 +197,13 @@ async function reload() {
 
 // ---------------------------------------------------------------- open and close
 
-export async function openSettings() {
-  if (isOpen) return;
+// `name` (optional) is the tab to open on: "devices", "activity" or "security".
+export async function openSettings(name) {
+  if (isOpen) {
+    if (name && name !== tab) selectTab(name);
+    return;
+  }
+  if (name) tab = name;
   document.dispatchEvent(new CustomEvent("vault-panel", { detail: "settings" }));
   isOpen = true;
   document.body.dataset.panel = "settings";
@@ -214,6 +220,7 @@ export function closeSettings({ restoreFocus = false } = {}) {
   liveTimer = null;
   isOpen = false;
   delete document.body.dataset.panel;
+  delete document.body.dataset.stab;
   $("settings-view").hidden = true;
   $("settings-btn").setAttribute("aria-expanded", "false");
   if (restoreFocus) $("settings-btn").focus();

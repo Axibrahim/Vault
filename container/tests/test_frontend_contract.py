@@ -49,3 +49,41 @@ def test_service_worker_precache_files_exist():
     sw = (STATIC / "sw.js").read_text(encoding="utf-8")
     missing = [p for p in re.findall(r'"(/static/[^"]+)"', sw) if not (STATIC.parent / p.lstrip("/")).is_file()]
     assert not missing, f"sw.js pre-caches files that are not in the repo: {missing}"
+
+
+def test_page_has_no_inline_styles_or_scripts_the_csp_would_block():
+    # The CSP only allows files from this site, so an inline style, inline script or on* handler would silently do nothing.
+    assert not re.search(r"<style\b", HTML), "inline <style> blocks are blocked by the CSP"
+    assert not re.search(r'\sstyle="', HTML), "style attributes are blocked by the CSP; use a class"
+    assert not re.search(r"<script(?![^>]*\bsrc=)", HTML), "inline <script> blocks are blocked by the CSP"
+    assert not re.search(r'\son[a-z]+="', HTML), "inline event handlers are blocked by the CSP"
+
+
+def test_every_sidebar_item_has_a_handler():
+    shell = (STATIC / "js" / "ui" / "shell.js").read_text(encoding="utf-8")
+    handled = set(re.findall(r"^\s+(\w+): \(\) =>", re.search(r"const NAV = \{(.*?)\n\};", shell, re.S).group(1), re.M))
+    in_page = set(re.findall(r'data-nav="(\w+)"', HTML))
+    assert in_page and in_page == handled, f"sidebar items {in_page} vs handlers {handled}"
+
+
+def test_every_home_tab_has_a_button_and_every_pane_a_tab():
+    tabs = set(re.findall(r'data-home="(\w+)"', HTML))
+    shell = (STATIC / "js" / "ui" / "shell.js").read_text(encoding="utf-8")
+    listed = set(re.findall(r'"(\w+)"', re.search(r"const HOME_TABS = \[(.*?)\]", shell).group(1)))
+    assert tabs == listed, f"tabs in the page {tabs} vs tabs in shell.js {listed}"
+    for pane in ("pane-send", "pane-receive", "pane-send-phone", "pane-receive-phone"):
+        assert pane in html_ids(), f"#{pane} is missing; selectHome() shows and hides it"
+
+
+def test_files_the_stylesheets_point_to_exist():
+    for css in sorted((STATIC / "css").glob("*.css")):
+        for target in re.findall(r"url\(\s*[\"']?([^)\"']+)[\"']?\s*\)", css.read_text(encoding="utf-8")):
+            if target.startswith(("data:", "#")):
+                continue
+            assert (css.parent / target).resolve().is_file(), f"{css.name} points to missing file {target}"
+
+
+def test_the_page_loads_every_stylesheet_in_the_folder():
+    linked = set(re.findall(r"filename='css/([\w.-]+)'", HTML))
+    on_disk = {p.name for p in (STATIC / "css").glob("*.css")}
+    assert linked == on_disk, f"stylesheets linked {linked} vs in the folder {on_disk}"

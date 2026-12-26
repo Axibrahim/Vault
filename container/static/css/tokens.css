@@ -1,19 +1,33 @@
-/* Design tokens: fonts, colors, type families. */
+/* Design tokens: fonts, colors, type families.
+   The whole look (neon green on near-black glass) is set here, so a colour change is one edit. */
 
 @font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
 @font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
 :root {
-  --bg: #07080a;
-  --panel: rgba(16, 18, 22, 0.78);
-  --line: rgba(255, 255, 255, 0.09);
-  --text: #ece8e1;
-  --muted: #8a8f98;
-  --brass: #f0b45b;
-  --brass-d: #b9863a;
-  --ok: #5be3a0;
-  --bad: #e5584b;
+  --bg: #040a06;
+  --bg-2: #0a120c;
+  --panel: rgba(11, 16, 12, 0.72);
+  --panel-solid: #0b100c;
+  --raised: rgba(255, 255, 255, 0.04);
+  --line: rgba(190, 255, 120, 0.11);
+  --line-strong: rgba(190, 255, 120, 0.26);
+  --text: #eef2ec;
+  --muted: #8b9a8c;
+  --accent: #b0f855;            /* primary buttons, active tab */
+  --accent-text: #b9fb4a;       /* accent used as text and icons */
+  --accent-d: #5f9a22;          /* quiet accent: borders, dashes */
+  --accent-ink: #0b1706;        /* text on top of the accent colour */
+  --glow: rgba(120, 255, 60, 0.35);
+  --nav-on: #18380f;
+  --ok: #5cf92c;
+  --bad: #ff5d52;
+  --warn: #f6c35a;
+  --brass: var(--accent-text);  /* old name, kept so nothing breaks */
+  --brass-d: var(--accent-d);
   --sans: "Space Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 22px;
+  --side-w: 280px;
 }
